@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white text-center">
+                ➕ Add Coding Log
+            </div>
+
+            <div class="card-body">
+
+                <!-- FORM ERRORS (TOP) -->
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <!-- Date -->
+                    <div class="mb-3">
+                        <label class="form-label">Date</label>
+                        {{ form.date }}
+                        {% if form.date.errors %}
+                            <div class="text-danger small">
+                                {{ form.date.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Time -->
+                    <div class="mb-3">
+                        <label class="form-label">Time Spent (hours)</label>
+                        {{ form.time_spent }}
+                        {% if form.time_spent.errors %}
+                            <div class="text-danger small">
+                                {{ form.time_spent.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Topic -->
+                    <div class="mb-3">
+                        <label class="form-label">Topic</label>
+                        {{ form.topic }}
+                        {% if form.topic.errors %}
+                            <div class="text-danger small">
+                                {{ form.topic.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Difficulty -->
+                    <div class="mb-3">
+                        <label class="form-label">Difficulty</label>
+                        {{ form.difficulty }}
+                        {% if form.difficulty.errors %}
+                            <div class="text-danger small">
+                                {{ form.difficulty.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        {{ form.notes }}
+                        {% if form.notes.errors %}
+                            <div class="text-danger small">
+                                {{ form.notes.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            Save Log
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

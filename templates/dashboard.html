@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="bg-light py-5">
+  <div class="container">
+
+    <div class="row justify-content-center">
+      <div class="col-xl-11">
+
+        <div class="card border-0 shadow-lg overflow-hidden">
+          <div class="row g-0 align-items-center">
+
+            <!-- LEFT: HEADING + STATS -->
+            <div class="col-lg-6 p-4 p-lg-5">
+
+              <!-- PAGE HEADING -->
+              <span class="text-uppercase text-primary fw-semibold small"
+                    style="letter-spacing: 0.12em;">
+                Overview
+              </span>
+
+              <h2 class="fw-bold mb-2" style="letter-spacing: 0.02em;">
+                Your coding progress
+              </h2>
+
+              <p class="text-muted small mb-5">
+                Track how often you show up to code and how long you stay focused.
+              </p>
+
+              <!-- STATS (WIDER CARDS) -->
+             <div class="row g-4">
+
+  <!-- Total Days -->
+  <div class="col-md-6 col-xl-4">
+    <div class="rounded-4 px-4 py-4 h-100"
+         style="
+           background: #f5f7ff;
+           box-shadow: 0 12px 28px rgba(37, 99, 235, 0.15);
+           min-width: 220px;
+         ">
+
+      <div class="text-uppercase small text-primary fw-semibold mb-3 text-nowrap"
+           style="letter-spacing: 0.06em;">
+        <i class="bi bi-calendar3 me-1"></i>
+        Total Days
+      </div>
+
+      <div class="display-5 fw-bold text-dark lh-1">
+        {{ total_logs }}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Total Hours -->
+  <div class="col-md-6 col-xl-4">
+    <div class="rounded-4 px-4 py-4 h-100"
+         style="
+           background: #f6f9ff;
+           box-shadow: 0 12px 28px rgba(59, 130, 246, 0.15);
+           min-width: 220px;
+         ">
+
+      <div class="text-uppercase small text-primary fw-semibold mb-3 text-nowrap"
+           style="letter-spacing: 0.06em;">
+        <i class="bi bi-clock me-1"></i>
+        Total Hours
+      </div>
+
+      <div class="display-5 fw-bold text-dark lh-1 text-nowrap">
+        {{ total_hours }}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Current Streak -->
+  <div class="col-md-12 col-xl-4">
+    <div class="rounded-4 px-4 py-4 h-100"
+         style="
+           background: #e9f9f1;
+           box-shadow: 0 12px 28px rgba(16, 185, 129, 0.18);
+           min-width: 220px;
+         ">
+
+      <div class="text-uppercase small text-success fw-semibold mb-3 text-nowrap"
+           style="letter-spacing: 0.06em;">
+        <i class="bi bi-fire me-1"></i>
+        Current Streak
+      </div>
+
+      <div class="display-5 fw-bold text-success lh-1 text-nowrap">
+        {{ streak }}
+        <span class="fs-5 ms-1">days</span>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+            </div>
+
+            <!-- RIGHT: ILLUSTRATION + QUOTE -->
+            <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-center align-items-center p-5 text-center">
+
+              <img
+                src="{% static 'images/img1.png' %}"
+                alt="Coding illustration"
+                class="img-fluid mb-4"
+                style="max-height: 300px;"
+              >
+
+              <p class="text-muted small fst-italic mb-0 px-4">
+                “Consistency beats intensity. A little code every day builds serious momentum.”
+              </p>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

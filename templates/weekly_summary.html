@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .summary-header {
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .summary-card {
+        border-left: 5px solid #22c55e;
+    }
+</style>
+
+<!-- Header -->
+<div class="summary-header d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">📊 Weekly Summary (Last 7 Days)</h4>
+    <a href="/logs/" class="btn btn-light btn-sm">⬅ Logs</a>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card shadow summary-card">
+            <div class="card-body text-center">
+                <h6>📅 Days Coded</h6>
+                <h2>{{ days_coded }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow summary-card">
+            <div class="card-body text-center">
+                <h6>⏱ Total Hours</h6>
+                <h2>{{ total_hours }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<div class="mb-3">
+    <a href="/" class="btn btn-secondary btn-sm">🏠 Dashboard</a>
+    <a href="/add/" class="btn btn-primary btn-sm">➕ Add Log</a>
+</div>
+
+<!-- Table -->
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Date</th>
+                    <th>Hours</th>
+                    <th>Topic</th>
+                    <th>Difficulty</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for log in logs %}
+                <tr>
+                    <td>{{ log.date }}</td>
+                    <td>{{ log.time_spent }}</td>
+                    <td>{{ log.topic }}</td>
+
+                    <!-- Difficulty Badge -->
+                    <td>
+                        {% if log.difficulty == "Easy" %}
+                            <span class="badge bg-success">Easy</span>
+                        {% elif log.difficulty == "Medium" %}
+                            <span class="badge bg-warning text-dark">Medium</span>
+                        {% else %}
+                            <span class="badge bg-danger">Hard</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+            {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center py-4">
+                        😕 No logs in the last 7 days
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
